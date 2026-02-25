@@ -1,0 +1,125 @@
+# =============================================
+# SILVAGUARD – Configuration
+# =============================================
+
+# --- Environment ---
+environment:
+  width: 2000
+  height: 2000
+  spatial_hash_cell_size: 100
+
+  # Tree cluster generation
+  clusters:
+    count: 20
+    min_trees: 20
+    max_trees: 60
+    spread_std: 40        # Gaussian σ for tree positions around center
+    tree_min_radius: 3
+    tree_max_radius: 8
+
+# --- Fire Model ---
+fire:
+  cell_size: 20            # Cellular automata cell size (grid = 100×100)
+  ignition_probability: 0.3
+  fuel_burn_rate: 0.05
+  temperature_decay: 0.02
+  smoke_production_rate: 0.1
+  smoke_decay: 0.01
+  max_temperature: 800
+  initial_fuel: 1.0
+  ignition_points: 3       # Number of random starting fires
+  ignition_delay: 30        # Frames before fire starts
+
+  wind:
+    base_direction: [1.0, 0.3]   # (vx, vy) dominant wind
+    variation_speed: 0.001        # How fast wind slowly changes
+    strength: 0.15                # Wind bias on spread probability
+
+# --- Sensors ---
+sensors:
+  temperature_noise_std: 5.0
+  humidity_noise_std: 3.0
+  smoke_noise_std: 0.05
+  vibration_noise_std: 0.1
+  sound_noise_std: 0.1
+  base_humidity: 60.0         # Ambient humidity (%)
+  base_vibration: 0.05
+  base_sound: 0.05
+
+# --- Drones ---
+drones:
+  count: 1
+  max_speed: 5.0
+  initial_battery: 100.0
+  battery_drain_rate: 0.005
+  radar_radius: 250.0          # Large radar for distant fire detection
+  fov_angle: 120.0             # Wide field of view in degrees
+  patrol_waypoint_radius: 30   # How close to get to waypoint before next
+  image_path: "images/drone.png"
+
+# --- Birds ---
+birds:
+  count: 40
+  max_speed: 3.0
+  separation_radius: 25.0
+  alignment_radius: 60.0
+  cohesion_radius: 60.0
+  separation_weight: 1.5
+  alignment_weight: 1.0
+  cohesion_weight: 1.0
+  wind_noise_std: 0.3
+
+# --- Risk Engine ---
+risk:
+  weights:
+    alpha: 0.30    # Temperature
+    beta: 0.20     # Humidity (inverted)
+    gamma: 0.25    # Smoke
+    delta: 0.05    # Vibration
+    epsilon: 0.05  # Sound
+    zeta: 0.15     # Wind factor
+  alert_threshold: 0.65
+  persistence_threshold: 5     # Frames risk must persist
+  gradient_min: 0.05           # Min temperature gradient for confirmation
+  intrusion:
+    vibration_threshold: 0.6
+    sound_threshold: 0.6
+
+# --- Collision Avoidance ---
+collision:
+  tree_repulsion_k: 1200.0
+  tree_repulsion_min_dist: 40.0
+  drone_avoidance_radius: 40.0
+  drone_avoidance_strength: 2.0
+  bird_avoidance_radius: 50.0
+  bird_predict_dt: 1.0
+
+# --- Communication ---
+communication:
+  packet_loss_probability: 0.05
+  min_latency: 0.01
+  max_latency: 0.1
+  secret_key: "silvaguard_secret_key_2024"
+
+# --- Visualization ---
+visualization:
+  window_width: 900
+  window_height: 900
+  fps: 30
+  show_fov: true
+  show_collision_boundaries: true
+  show_bird_trails: false
+  background_color: [10, 25, 10]
+  tree_color: [34, 120, 34]
+  fire_color_hot: [255, 80, 0]
+  fire_color_cool: [180, 40, 0]
+  drone_color: [60, 150, 255]
+  fov_color: [60, 150, 255, 40]
+  bird_color: [80, 60, 40]
+  alert_color: [255, 50, 50]
+  smoke_color: [130, 130, 130, 80]
+
+# --- Metrics ---
+metrics:
+  output_csv: "metrics.csv"
+  event_log_json: "events.json"
